@@ -35,8 +35,3 @@ A zero-dependency local AI workspace built with Python's standard library and va
    python app.py
    ```
 4. Open [http://localhost:8000](http://localhost:8000) in your browser.
-
-## Contributors
-
-- [proj-sketch](https://github.com/proj-sketch) (dashflow)
-- [atharv-tyagi1](https://github.com/atharv-tyagi1) (Atharv Tyagi)
