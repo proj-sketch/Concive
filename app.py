@@ -10,6 +10,7 @@ Usage:
 
 import json
 import os
+import re
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -19,6 +20,23 @@ PORT = 8000
 OLLAMA_BASE_URL = "http://localhost:11434"
 DEFAULT_MODEL = "lfm2.5-thinking:latest"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def clean_generated_title(raw_text: str, max_words: int) -> str:
+    text = re.sub(r"<think>[\s\S]*?</think>", "", raw_text or "", flags=re.IGNORECASE)
+    text = re.sub(r"<think>[\s\S]*$", "", text, flags=re.IGNORECASE)
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    title = lines[0] if lines else ""
+    title = re.sub(r"^(title\s*[:\-]\s*)", "", title, flags=re.IGNORECASE)
+    title = re.sub(r"[*_`#\"'“”‘’]+", "", title)
+    title = re.sub(r"[.?!,:;]+$", "", title).strip()
+    words = title.split()
+    if len(words) > max_words:
+        words = words[:max_words]
+    title = " ".join(words).strip()
+    if title and title == title.lower():
+        title = title[0].upper() + title[1:]
+    return title
 
 
 class ChatbotHandler(BaseHTTPRequestHandler):
@@ -80,8 +98,57 @@ class ChatbotHandler(BaseHTTPRequestHandler):
 
         self.send_json(404, {"error": "Not found"})
 
+    def handle_title(self, payload: dict) -> None:
+        model = payload.get("model") or DEFAULT_MODEL
+        prompt = (payload.get("prompt") or "").strip()
+        if not prompt:
+            self.send_json(400, {"error": "prompt is required"})
+            return
+
+        is_very_long = len(prompt) >= 180 or len(prompt.split()) >= 35
+        max_words = 4 if is_very_long else 3
+        word_rule = "3 to 4 words" if is_very_long else "2 to 3 words"
+
+        system_msg = (
+            "Generate a concise chat title based on what the user is asking. "
+            f"Reply with ONLY {word_rule} (strict maximum {max_words} words). "
+            "No quotes, no punctuation, no markdown, no explanation."
+        )
+
+        request_body = {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": system_msg},
+                {"role": "user", "content": prompt},
+            ],
+            "stream": False,
+            "options": {
+                "temperature": 0.3,
+                "num_predict": 1024,
+            },
+        }
+
+        req = urllib.request.Request(
+            f"{OLLAMA_BASE_URL}/api/chat",
+            data=json.dumps(request_body).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+
+        try:
+            with urllib.request.urlopen(req, timeout=120) as upstream:
+                data = json.loads(upstream.read().decode("utf-8"))
+            raw_content = (data.get("message") or {}).get("content", "")
+            title = clean_generated_title(raw_content, max_words)
+            self.send_json(200, {"title": title or "New chat", "max_words": max_words})
+        except urllib.error.HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="replace")
+            self.send_json(exc.code, {"error": f"Ollama error: {err_body}"})
+        except Exception as exc:
+            self.send_json(502, {"error": f"Title generation failed: {exc}"})
+
     def do_POST(self):
-        if self.path != "/api/chat":
+        if self.path not in ("/api/chat", "/api/title"):
             self.send_json(404, {"error": "Not found"})
             return
 
@@ -91,6 +158,10 @@ class ChatbotHandler(BaseHTTPRequestHandler):
             payload = json.loads(raw_body.decode("utf-8"))
         except Exception as exc:
             self.send_json(400, {"error": f"Invalid JSON body: {exc}"})
+            return
+
+        if self.path == "/api/title":
+            self.handle_title(payload)
             return
 
         model = payload.get("model") or DEFAULT_MODEL
