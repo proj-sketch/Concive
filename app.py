@@ -11,13 +11,32 @@ Usage:
 import json
 import os
 import re
+import tempfile
 import threading
+import time
 import urllib.error
 import urllib.request
+import uuid
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Optional, Tuple
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
+
+try:
+    import tinyasr  # type: ignore
+
+    TINYASR_AVAILABLE = True
+except ImportError:
+    tinyasr = None
+    TINYASR_AVAILABLE = False
+
+try:
+    from faster_whisper import WhisperModel  # type: ignore
+
+    FASTER_WHISPER_AVAILABLE = True
+except ImportError:
+    WhisperModel = None
+    FASTER_WHISPER_AVAILABLE = False
 
 HOST = "127.0.0.1"
 PORT = 8000
@@ -26,9 +45,12 @@ DEFAULT_MODEL = "lfm2.5-thinking:latest"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 MAX_BODY_BYTES = 1 * 1024 * 1024  # 1 MiB
+MAX_AUDIO_BYTES = 15 * 1024 * 1024  # 15 MiB
 MAX_MESSAGES = 500
 MAX_MODEL_LEN = 200
 TITLE_NUM_PREDICT = 64
+TINYASR_DEFAULT_MODEL = "hi-mr-ur"
+TINYASR_DEFAULT_LANGUAGE = "hi"
 
 ALLOWED_ROLES = {"system", "user", "assistant"}
 ALLOWED_MODES = {"chat", "deep-work"}
@@ -50,6 +72,116 @@ DEEP_WORK_SYSTEM_PROMPT = (
 
 _capabilities_lock = threading.Lock()
 _capabilities_cache: dict = {}
+
+_asr_lock = threading.Lock()
+_asr_models: dict = {}
+_whisper_lock = threading.Lock()
+_whisper_models: dict = {}
+_asr_streams_lock = threading.Lock()
+_asr_streams: dict = {}
+
+MAX_PCM_CHUNK_BYTES = 64000  # 2 seconds at 16 kHz mono s16le
+TINYASR_MAX_PUSH_BYTES = 32000  # TinyASR accepts up to 1 second per push
+ASR_STREAM_TTL_SECONDS = 120
+MAX_ASR_STREAMS = 4
+
+
+def get_asr_model(model_id: str = TINYASR_DEFAULT_MODEL):
+    if not TINYASR_AVAILABLE:
+        raise RuntimeError("TinyASR is not installed. Run: pip install --only-binary=:all: tinyasr")
+    with _asr_lock:
+        if model_id not in _asr_models:
+            _asr_models[model_id] = tinyasr.Model(model_id, threads=4)
+        return _asr_models[model_id]
+
+
+def get_whisper_model(model_size: str = "base"):
+    if not FASTER_WHISPER_AVAILABLE:
+        raise RuntimeError("faster-whisper is not installed. Run: pip install faster-whisper")
+    with _whisper_lock:
+        if model_size not in _whisper_models:
+            _whisper_models[model_size] = WhisperModel(model_size, device="cpu", compute_type="int8")
+        return _whisper_models[model_size]
+
+
+def join_tinyasr_words(words) -> str:
+    parts = []
+    for w in words or ():
+        txt = getattr(w, "text", "") or ""
+        if not txt:
+            continue
+        if parts and not getattr(w, "join", False):
+            parts.append(" ")
+        parts.append(txt)
+    return "".join(parts)
+
+
+def format_stream_events(events) -> Tuple[str, Optional[str]]:
+    committed_parts = []
+    partial_text: Optional[str] = None
+    for ev in events or ():
+        ev_name = type(ev).__name__
+        if ev_name == "Commit":
+            text = join_tinyasr_words(getattr(ev, "words", ()))
+            if text:
+                committed_parts.append(text)
+            partial_text = ""
+        elif ev_name == "Partial":
+            words = tuple(getattr(ev, "open", ())) + tuple(getattr(ev, "tail", ()))
+            partial_text = join_tinyasr_words(words).strip()
+    committed = " ".join(p.strip() for p in committed_parts if p.strip())
+    return committed, partial_text
+
+
+def cleanup_stale_asr_streams() -> None:
+    now = time.monotonic()
+    stale = []
+    with _asr_streams_lock:
+        for sid, entry in list(_asr_streams.items()):
+            if now - entry["updated_at"] > ASR_STREAM_TTL_SECONDS:
+                stale.append(_asr_streams.pop(sid))
+    for entry in stale:
+        try:
+            entry["stream"].close()
+        except Exception:
+            pass
+
+
+def build_asr_status() -> dict:
+    return {
+        "available": TINYASR_AVAILABLE or FASTER_WHISPER_AVAILABLE,
+        "engine": "tinyasr" if TINYASR_AVAILABLE else ("faster_whisper" if FASTER_WHISPER_AVAILABLE else ""),
+        "streaming": TINYASR_AVAILABLE,
+        "default_model": TINYASR_DEFAULT_MODEL,
+        "default_language": TINYASR_DEFAULT_LANGUAGE,
+        "engines": {
+            "tinyasr": {
+                "available": TINYASR_AVAILABLE,
+                "streaming": True,
+                "label": "TinyASR (Real-Time)",
+            },
+            "faster_whisper": {
+                "available": FASTER_WHISPER_AVAILABLE,
+                "streaming": False,
+                "label": "faster-whisper (Accurate)",
+            },
+        },
+    }
+
+
+def audio_suffix_for_content_type(content_type: str) -> str:
+    ct = (content_type or "").lower()
+    if "webm" in ct:
+        return ".webm"
+    if "ogg" in ct:
+        return ".ogg"
+    if "wav" in ct:
+        return ".wav"
+    if "mp4" in ct or "m4a" in ct:
+        return ".m4a"
+    if "mpeg" in ct or "mp3" in ct:
+        return ".mp3"
+    return ".webm"
 
 
 def clean_generated_title(raw_text: str, max_words: int) -> str:
@@ -297,6 +429,7 @@ class ChatbotHandler(BaseHTTPRequestHandler):
                     content = f.read()
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Cache-Control", "no-store")
                 self.send_header("Content-Length", str(len(content)))
                 self.end_headers()
                 self.wfile.write(content)
@@ -325,6 +458,7 @@ class ChatbotHandler(BaseHTTPRequestHandler):
                         "default_model": selected,
                         "model_capabilities": capabilities,
                         "effort_options": EFFORT_OPTIONS_MAP,
+                        "asr": build_asr_status(),
                     },
                 )
             except Exception as exc:
@@ -337,6 +471,7 @@ class ChatbotHandler(BaseHTTPRequestHandler):
                         "default_model": DEFAULT_MODEL,
                         "model_capabilities": {},
                         "effort_options": EFFORT_OPTIONS_MAP,
+                        "asr": build_asr_status(),
                         "error": str(exc),
                     },
                 )
@@ -395,8 +530,177 @@ class ChatbotHandler(BaseHTTPRequestHandler):
             except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
                 pass
 
+    def handle_transcribe_stream_start(self) -> None:
+        if not TINYASR_AVAILABLE:
+            self.send_json(503, {"error": "TinyASR is not installed. Run: pip install --only-binary=:all: tinyasr"})
+            return
+        cleanup_stale_asr_streams()
+        payload = {}
+        if self.headers.get("Content-Length"):
+            parsed, err = self.read_json_object()
+            if err:
+                self.send_json(err[0], {"error": err[1]})
+                return
+            payload = parsed
+        model_id = str(payload.get("model") or TINYASR_DEFAULT_MODEL).strip() or TINYASR_DEFAULT_MODEL
+        language_raw = payload.get("lang", TINYASR_DEFAULT_LANGUAGE)
+        if language_raw is None or (isinstance(language_raw, str) and not language_raw.strip()):
+            language = None
+        else:
+            language = str(language_raw).strip()
+        try:
+            asr_model = get_asr_model(model_id)
+            stream = asr_model.stream(language=language)
+        except Exception as exc:
+            self.send_json(500, {"error": f"Failed to start TinyASR stream: {exc}"})
+            return
+
+        evicted = None
+        session_id = uuid.uuid4().hex[:12]
+        with _asr_streams_lock:
+            if len(_asr_streams) >= MAX_ASR_STREAMS:
+                oldest_id = min(_asr_streams, key=lambda k: _asr_streams[k]["updated_at"])
+                evicted = _asr_streams.pop(oldest_id)
+            _asr_streams[session_id] = {
+                "stream": stream,
+                "lock": threading.Lock(),
+                "updated_at": time.monotonic(),
+                "model": model_id,
+            }
+        if evicted:
+            try:
+                evicted["stream"].close()
+            except Exception:
+                pass
+        self.send_json(200, {"session_id": session_id, "engine": "tinyasr", "model": model_id})
+
+    def handle_transcribe_stream_push(self, query_string: str) -> None:
+        params = parse_qs(query_string or "")
+        session_id = (params.get("session", [""])[0] or "").strip()
+        if not session_id:
+            self.send_json(400, {"error": "Missing session parameter"})
+            return
+        length, err = parse_content_length(self.headers.get("Content-Length"), max_bytes=MAX_PCM_CHUNK_BYTES)
+        if err:
+            self.send_json(err[0], {"error": err[1]})
+            return
+        if length % 2 != 0:
+            self.send_json(400, {"error": "PCM audio length must be an even number of bytes (16-bit s16le)"})
+            return
+        pcm = self.rfile.read(length)
+        if len(pcm) != length:
+            self.send_json(400, {"error": "Incomplete PCM audio body"})
+            return
+        with _asr_streams_lock:
+            entry = _asr_streams.get(session_id)
+        if not entry:
+            self.send_json(404, {"error": "ASR stream session not found"})
+            return
+        try:
+            all_events = []
+            with entry["lock"]:
+                entry["updated_at"] = time.monotonic()
+                for offset in range(0, len(pcm), TINYASR_MAX_PUSH_BYTES):
+                    chunk = pcm[offset:offset + TINYASR_MAX_PUSH_BYTES]
+                    all_events.extend(entry["stream"].push(chunk))
+            committed, partial = format_stream_events(all_events)
+            self.send_json(200, {"committed": committed, "partial": partial})
+        except Exception as exc:
+            self.send_json(500, {"error": f"Stream push failed: {exc}"})
+
+    def handle_transcribe_stream_finish(self, query_string: str, cancel: bool = False) -> None:
+        params = parse_qs(query_string or "")
+        session_id = (params.get("session", [""])[0] or "").strip()
+        with _asr_streams_lock:
+            entry = _asr_streams.pop(session_id, None) if session_id else None
+        if not entry:
+            self.send_json(200, {"committed": "", "partial": ""})
+            return
+        try:
+            with entry["lock"]:
+                if cancel:
+                    entry["stream"].close()
+                    self.send_json(200, {"committed": "", "partial": ""})
+                else:
+                    events = entry["stream"].finish()
+                    committed, partial = format_stream_events(events)
+                    self.send_json(200, {"committed": committed, "partial": partial})
+        except Exception as exc:
+            self.send_json(500, {"error": f"Stream finish failed: {exc}"})
+
+    def handle_transcribe(self, query_string: str) -> None:
+        params = parse_qs(query_string or "")
+        engine = (params.get("engine", ["tinyasr"])[0] or "tinyasr").strip().lower()
+        if engine == "faster_whisper":
+            if not FASTER_WHISPER_AVAILABLE:
+                self.send_json(503, {"error": "faster-whisper is not installed. Run: pip install faster-whisper"})
+                return
+        elif not TINYASR_AVAILABLE:
+            self.send_json(
+                503,
+                {"error": "TinyASR is not installed. Run: pip install --only-binary=:all: tinyasr"},
+            )
+            return
+
+        length, err = parse_content_length(self.headers.get("Content-Length"), max_bytes=MAX_AUDIO_BYTES)
+        if err:
+            status_code, msg = err
+            self.send_json(status_code, {"error": msg})
+            return
+
+        audio_bytes = self.rfile.read(length)
+        if len(audio_bytes) != length:
+            self.send_json(400, {"error": "Incomplete audio body"})
+            return
+
+        model_id = (params.get("model", [TINYASR_DEFAULT_MODEL])[0] or TINYASR_DEFAULT_MODEL).strip()
+        language = (params.get("lang", [TINYASR_DEFAULT_LANGUAGE])[0] or "").strip() or None
+        suffix = audio_suffix_for_content_type(self.headers.get("Content-Type", ""))
+
+        tmp_path = None
+        try:
+            with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
+                tmp.write(audio_bytes)
+                tmp_path = tmp.name
+
+            if engine == "faster_whisper":
+                wm = get_whisper_model("base")
+                segments, _ = wm.transcribe(tmp_path, language=language)
+                text = " ".join((seg.text or "").strip() for seg in segments).strip()
+                self.send_json(200, {"text": text, "engine": "faster_whisper", "model": "base"})
+            else:
+                asr_model = get_asr_model(model_id)
+                result = asr_model.transcribe(tmp_path, language=language)
+                text = (getattr(result, "text", "") or "").strip()
+                self.send_json(200, {"text": text, "engine": "tinyasr", "model": model_id})
+        except Exception as exc:
+            self.send_json(500, {"error": f"Transcription failed: {exc}"})
+        finally:
+            if tmp_path and os.path.exists(tmp_path):
+                try:
+                    os.remove(tmp_path)
+                except OSError:
+                    pass
+
     def do_POST(self):
-        if self.path not in ("/api/chat", "/api/title"):
+        parsed = urlsplit(self.path)
+        if parsed.path == "/api/transcribe/stream/start":
+            self.handle_transcribe_stream_start()
+            return
+        if parsed.path == "/api/transcribe/stream/push":
+            self.handle_transcribe_stream_push(parsed.query)
+            return
+        if parsed.path == "/api/transcribe/stream/finish":
+            self.handle_transcribe_stream_finish(parsed.query, cancel=False)
+            return
+        if parsed.path == "/api/transcribe/stream/cancel":
+            self.handle_transcribe_stream_finish(parsed.query, cancel=True)
+            return
+        if parsed.path == "/api/transcribe":
+            self.handle_transcribe(parsed.query)
+            return
+
+        if parsed.path not in ("/api/chat", "/api/title"):
             self.send_json(404, {"error": "Not found"})
             return
 
@@ -406,7 +710,7 @@ class ChatbotHandler(BaseHTTPRequestHandler):
             self.send_json(status_code, {"error": msg})
             return
 
-        if self.path == "/api/title":
+        if parsed.path == "/api/title":
             self.handle_title(payload)
             return
 

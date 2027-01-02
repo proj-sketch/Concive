@@ -214,6 +214,85 @@ class TestHttpApiEndpoints(unittest.TestCase):
             self.assertEqual(resp.status, 200)
             self.assertIn("<title>Concive by Ramanujan</title>", body)
 
+    def test_transcribe_endpoint_validates_and_transcribes(self):
+        # Missing/empty body
+        status, data = self.post_raw("/api/transcribe", b"", headers={"Content-Type": "audio/webm"})
+        self.assertEqual(status, 400)
+        self.assertIn("empty", data["error"].lower())
+
+        # Successful mocked transcription
+        fake_result = mock.Mock(text="  Hello from TinyASR  ")
+        fake_model = mock.Mock()
+        fake_model.transcribe.return_value = fake_result
+        with mock.patch.object(app, "TINYASR_AVAILABLE", True), mock.patch.object(app, "get_asr_model", return_value=fake_model):
+            status, data = self.post_raw(
+                "/api/transcribe",
+                b"fake-audio-bytes",
+                headers={"Content-Type": "audio/webm"},
+            )
+            self.assertEqual(status, 200)
+            self.assertEqual(data["text"], "Hello from TinyASR")
+            self.assertEqual(data["engine"], "tinyasr")
+
+        # Graceful 503 when tinyasr is unavailable
+        with mock.patch.object(app, "TINYASR_AVAILABLE", False):
+            status, data = self.post_raw(
+                "/api/transcribe",
+                b"fake-audio-bytes",
+                headers={"Content-Type": "audio/webm"},
+            )
+            self.assertEqual(status, 503)
+            self.assertIn("TinyASR", data["error"])
+
+    def test_realtime_stream_endpoints_and_formatter(self):
+        class Word:
+            def __init__(self, text, join=False):
+                self.text = text
+                self.join = join
+
+        class Commit:
+            def __init__(self, words):
+                self.words = tuple(words)
+
+        class Partial:
+            def __init__(self, open_words, tail_words=()):
+                self.open = tuple(open_words)
+                self.tail = tuple(tail_words)
+
+        committed, partial = app.format_stream_events(
+            [Commit([Word("Hello"), Word(",", join=True), Word("world")]), Partial([Word("how")], [Word("are")])]
+        )
+        self.assertEqual(committed, "Hello, world")
+        self.assertEqual(partial, "how are")
+
+        # Empty events must return partial=None so the frontend preserves its live draft
+        self.assertEqual(app.format_stream_events([]), ("", None))
+        # Commit without trailing Partial resets draft to empty string
+        self.assertEqual(app.format_stream_events([Commit([Word("Done")])]), ("Done", ""))
+
+        fake_stream = mock.Mock()
+        fake_stream.push.return_value = [Partial([Word("hel")])]
+        fake_stream.finish.return_value = [Commit([Word("hello"), Word("there")])]
+        fake_model = mock.Mock()
+        fake_model.stream.return_value = fake_stream
+
+        with mock.patch.object(app, "TINYASR_AVAILABLE", True), mock.patch.object(app, "get_asr_model", return_value=fake_model):
+            st, start = self.post_raw("/api/transcribe/stream/start", json.dumps({"model": "en-es-it-pt", "lang": "en"}).encode())
+            self.assertEqual(st, 200)
+            sid = start["session_id"]
+
+            # Odd byte length PCM rejected cleanly
+            st_bad, _ = self.post_raw(f"/api/transcribe/stream/push?session={sid}", b"\x00\x01\x02", headers={"Content-Type": "application/octet-stream"})
+            self.assertEqual(st_bad, 400)
+
+            st_push, pushed = self.post_raw(f"/api/transcribe/stream/push?session={sid}", b"\x00\x00" * 160, headers={"Content-Type": "application/octet-stream"})
+            self.assertEqual(st_push, 200)
+            self.assertEqual(pushed["partial"], "hel")
+
+            st_fin, fin = self.post_raw(f"/api/transcribe/stream/finish?session={sid}", b"{}")
+            self.assertEqual(st_fin, 200)
+            self.assertEqual(fin["committed"], "hello there")
+
 
 if __name__ == "__main__":
     unittest.main()
