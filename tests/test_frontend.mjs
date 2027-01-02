@@ -122,3 +122,57 @@ test("parseChatIdFromPath extracts valid unique chat IDs and rejects invalid pat
   assert.equal(ctx.parseChatIdFromPath("/chat/a/b"), null);
   assert.equal(ctx.parseChatIdFromPath("/chat/../app.py"), null);
 });
+
+test("extractBottomCitations moves unique domain pills to bottom row and preserves code spans", () => {
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(extractFunction("escapeHtml"), ctx);
+  vm.runInContext(extractFunction("extractBottomCitations"), ctx);
+
+  const sources = [
+    { domain: "livemint.com", url: "https://www.livemint.com/holi-2026", title: "Holika Dahan 2026", published: "Mar 01, 2026" },
+    { domain: "economictimes.indiatimes.com", url: "https://economictimes.indiatimes.com/holi-2027", title: "Holi 2027", published: "Jan 01, 2027" },
+    { domain: "livemint.com", url: "https://www.livemint.com/holi-2026-alt", title: "Holika Dahan Alt" },
+  ];
+
+  const { text, footer } = ctx.extractBottomCitations(
+    "Holika Dahan 2026 was March 3 [1], [3]. Holika Dahan 2027 is March 21. [2] Example: <code>arr[1]</code>.",
+    sources
+  );
+  assert.equal(text, "Holika Dahan 2026 was March 3. Holika Dahan 2027 is March 21. Example: <code>arr[1]</code>.");
+  assert.equal(footer.startsWith('<div class="cite-refs-row">'), true);
+  assert.equal((footer.match(/>livemint\.com<\/a>/g) || []).length, 1);
+  assert.equal((footer.match(/>economictimes\.indiatimes\.com<\/a>/g) || []).length, 1);
+});
+
+test("getThinkControlState maps capability metadata honestly across effort, toggle, always, and none", () => {
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(extractFunction("getThinkControlState"), ctx);
+
+  // Effort-managed (e.g. Groq gpt-oss-120b)
+  const eff = ctx.getThinkControlState({ thinking_mode: "effort", thinking_values: ["low", "medium", "high"] }, false);
+  assert.equal(eff.disabled, false);
+  assert.equal(eff.effortManaged, true);
+  assert.equal(eff.sendThink, null);
+
+  // Toggleable (e.g. Groq qwen/qwen3.8-27b or Ollama qwen3.5:2b)
+  const togOff = ctx.getThinkControlState({ thinking_mode: "toggle" }, false);
+  assert.equal(togOff.disabled, false);
+  assert.equal(togOff.active, false);
+  assert.equal(togOff.sendThink, false);
+  const togOn = ctx.getThinkControlState({ thinking_mode: "toggle" }, true);
+  assert.equal(togOn.active, true);
+  assert.equal(togOn.sendThink, true);
+
+  // Always-on (e.g. lfm2.5-thinking)
+  const alw = ctx.getThinkControlState({ thinking_mode: "always" }, false);
+  assert.equal(alw.effortManaged, true);
+  assert.equal(alw.sendThink, null);
+
+  // Unsupported (e.g. qwen2.5-coder:1.5b)
+  const none = ctx.getThinkControlState({ thinking_mode: "none" }, true);
+  assert.equal(none.disabled, true);
+  assert.equal(none.active, false);
+  assert.equal(none.sendThink, null);
+});

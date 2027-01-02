@@ -2140,6 +2140,50 @@
       color: #1d4ed8;
     }
 
+    .btn-think.is-effort-managed {
+      color: #475569;
+      background: #f8fafc;
+      border-color: #e2e8f0;
+    }
+
+    .btn-web {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 32px;
+      padding: 0 9px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: #71717a;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-web:hover {
+      background: var(--panel-alt);
+      border-color: var(--border);
+      color: #334155;
+    }
+
+    .btn-web.mode-auto {
+      color: #475569;
+    }
+
+    .btn-web.mode-on {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #15803d;
+    }
+
+    .btn-web.mode-off {
+      color: #a1a1aa;
+    }
+
     .btn-mic {
       width: 32px;
       height: 32px;
@@ -3326,6 +3370,191 @@
       background: #f3f4f6;
     }
 
+    .error-action-btn:hover {
+      background: #f3f4f6;
+    }
+
+    /* Collapsible web search sources card (matches 1.mp4 reference) */
+    details.sources-box {
+      font-family: var(--font);
+      margin-bottom: 10px;
+    }
+
+    details.sources-box summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 0;
+      font-size: 13px;
+      font-weight: 400;
+      color: #6b6862;
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+    }
+
+    details.sources-box summary:hover {
+      color: #141413;
+    }
+
+    details.sources-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.sources-box[open] .proc-chevron {
+      transform: rotate(90deg);
+    }
+
+    .sources-list {
+      margin-top: 6px;
+      background: #fafafa;
+      border: 1px solid #e7e5e4;
+      border-radius: 12px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .source-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #141413;
+      font-size: 12.5px;
+      transition: background 0.12s ease;
+    }
+
+    .source-item:hover {
+      background: #efefef;
+    }
+
+    .verify-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-left: 6px;
+      border: 1px solid transparent;
+    }
+
+    .verify-badge.v-verified, .verify-badge.c-high { background: #ecfdf3; color: #067647; border-color: #abefc6; }
+    .verify-badge.v-partial, .verify-badge.c-medium { background: #eff8ff; color: #175cd3; border-color: #b2ddff; }
+    .verify-badge.v-conflicting { background: #fffaeb; color: #b54708; border-color: #fedf89; }
+    .verify-badge.v-outdated, .verify-badge.v-unverified, .verify-badge.c-low, .verify-badge.c-insufficient {
+      background: #fef3f2; color: #b42318; border-color: #fecdca;
+    }
+
+    .verify-panel-note {
+      font-size: 11.5px;
+      color: #52525b;
+      padding: 5px 9px;
+      border-bottom: 1px solid #eceae6;
+      line-height: 1.45;
+    }
+
+    .verify-contra-box {
+      margin: 4px 6px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: #fffaeb;
+      border: 1px solid #fedf89;
+      color: #93370d;
+      font-size: 11.5px;
+      line-height: 1.4;
+    }
+
+    .source-entry {
+      border-radius: 8px;
+    }
+
+    .source-evidence {
+      padding: 0 9px 6px 26px;
+      font-size: 11.5px;
+      color: #57534e;
+    }
+
+    .source-evidence summary {
+      cursor: pointer;
+      color: #6b7280;
+      font-size: 11px;
+      user-select: none;
+    }
+
+    .source-evidence p {
+      margin: 4px 0 2px;
+      line-height: 1.4;
+      color: #3f3f46;
+      background: #f4f4f5;
+      border-radius: 6px;
+      padding: 5px 7px;
+    }
+
+    .source-meta-line {
+      font-size: 10.5px;
+      color: #71717a;
+      margin-top: 2px;
+    }
+
+    .source-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .source-domain {
+      font-size: 11.5px;
+      color: #6b7280;
+      flex-shrink: 0;
+    }
+
+    /* Bottom reference links row with rounded domain citation badges */
+    .cite-refs-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    a.cite-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font);
+      font-size: 11.5px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: #6b6862;
+      background: #ffffff;
+      border: 1px solid #d4d3cf;
+      border-radius: 999px;
+      padding: 2px 9px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+
+    a.cite-pill:hover {
+      background: #f3f3f1;
+      border-color: #a8a6a0;
+      color: #141413;
+    }
+
+    .mm-sub-effort-hint {
+      font-size: 10.5px;
+      color: #6b7280;
+      font-weight: 400;
+      flex-shrink: 0;
+    }
+
   </style>
 </head>
 
@@ -3456,9 +3685,13 @@
             </select>
           </div>
           <div class="card">
-            <label class="toggle-row" title="Controls visibility of returned reasoning traces (does not alter model reasoning)">
+            <label class="toggle-row" title="Display-only: shows or hides returned reasoning traces without changing model reasoning">
               <span>Show thinking traces</span>
               <input type="checkbox" id="showThinking" />
+            </label>
+            <label class="toggle-row" title="When a local Ollama model is selected with Web Auto, use Groq qwen3.8-27b (~0.2s) to plan search queries">
+              <span>Fast Groq search router (local)</span>
+              <input type="checkbox" id="useGroqRouter" />
             </label>
             <label class="card-title" for="voiceEngineSelect" style="margin-top:4px;">Voice Engine</label>
             <select id="voiceEngineSelect">
@@ -3474,6 +3707,20 @@
             </select>
             <label class="card-title" for="systemPrompt" style="margin-top:4px;">System Prompt</label>
             <textarea id="systemPrompt" class="sys-prompt" placeholder="Optional instructions, e.g. Be concise and helpful."></textarea>
+          </div>
+          <div class="card">
+            <div class="card-title">Cloud API (Groq)</div>
+            <div id="groqCloudStatus" style="font-size:11.5px;color:#6b7280;margin-bottom:4px;">Checking Groq…</div>
+            <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">
+              <input type="password" id="groqApiKeyInput" placeholder="Enter Groq API key…" style="flex:1;min-width:0;padding:6px 8px;border:1px solid #d4d3cf;border-radius:8px;font-size:12px;font-family:var(--font);" />
+              <button type="button" id="groqKeySaveBtn" style="padding:6px 10px;border:1px solid #d4d3cf;border-radius:8px;background:#141413;color:#fff;font-size:11.5px;cursor:pointer;">Save</button>
+              <button type="button" id="groqKeyClearBtn" style="padding:6px 8px;border:1px solid #d4d3cf;border-radius:8px;background:#fff;color:#6b6862;font-size:11.5px;cursor:pointer;">Clear</button>
+            </div>
+            <div id="searchProviderStatus" style="font-size:11px;color:#6b7280;">Search: Stdlib (zero-key)</div>
+            <label class="toggle-row" style="margin-top:6px;" title="Experimental unsigned CLI with unaudited TLS — only enable for trusted public pages">
+              <span id="bloodBrowserLabel">Blood Browser reader (not installed)</span>
+              <input type="checkbox" id="useBloodBrowser" disabled />
+            </label>
           </div>
           <div class="card">
             <div class="card-title">Session Metrics</div>
@@ -3663,7 +3910,18 @@
             </div>
           </div>
           <div class="composer-right" id="composerRight">
-            <button class="btn-think" id="thinkToggleBtn" type="button" title="Toggle thinking process"
+            <button class="btn-web mode-auto" id="webModeBtn" type="button" title="Web search: Auto (searches only when needed). Click to cycle Auto / On / Off."
+              aria-label="Web search mode: Auto">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3 12h18"></path>
+                <path d="M12 3a14 14 0 0 1 0 18"></path>
+                <path d="M12 3a14 14 0 0 0 0 18"></path>
+              </svg>
+              <span id="webModeLabel">Auto</span>
+            </button>
+            <button class="btn-think" id="thinkToggleBtn" type="button" title="Toggle model reasoning"
               aria-label="Toggle thinking process" aria-pressed="false">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -3700,34 +3958,34 @@
                     </span>
                   </button>
                   <div class="mm-submenu" id="effortSubmenu" role="menu">
-                    <div class="mm-sub-desc">
-                      Adjusts Ollama temperature, max output tokens, and context window for the next response.
+                    <div class="mm-sub-desc" id="effortSubDesc">
+                      Scales reasoning depth, output tokens, and max web sources (when Web is Auto or On).
                     </div>
                     <button type="button" class="mm-sub-item" data-effort="Low" role="menuitem">
                       <span class="mm-sub-item-left"><span class="name">Low</span></span>
-                      <span class="mm-check-blue" data-check></span>
+                      <span class="mm-row-meta"><span class="mm-sub-effort-hint" data-effort-hint="Low">Fast · direct</span><span class="mm-check-blue" data-check></span></span>
                     </button>
                     <button type="button" class="mm-sub-item" data-effort="Medium" role="menuitem">
                       <span class="mm-sub-item-left">
                         <span class="name">Medium</span>
                         <span class="mm-pill">Recommended</span>
                       </span>
-                      <span class="mm-check-blue" data-check>✓</span>
+                      <span class="mm-row-meta"><span class="mm-sub-effort-hint" data-effort-hint="Medium">Balanced · ≤3 web</span><span class="mm-check-blue" data-check>✓</span></span>
                     </button>
                     <button type="button" class="mm-sub-item" data-effort="High" role="menuitem">
                       <span class="mm-sub-item-left"><span class="name">High</span></span>
-                      <span class="mm-check-blue" data-check></span>
+                      <span class="mm-row-meta"><span class="mm-sub-effort-hint" data-effort-hint="High">Thorough · ≤5 web</span><span class="mm-check-blue" data-check></span></span>
                     </button>
                     <button type="button" class="mm-sub-item" data-effort="Extra" role="menuitem">
                       <span class="mm-sub-item-left"><span class="name">Extra</span></span>
-                      <span class="mm-check-blue" data-check></span>
+                      <span class="mm-row-meta"><span class="mm-sub-effort-hint" data-effort-hint="Extra">Deep · ≤7 web</span><span class="mm-check-blue" data-check></span></span>
                     </button>
                     <button type="button" class="mm-sub-item" data-effort="Max" role="menuitem">
                       <span class="mm-sub-item-left">
                         <span class="name">Max</span>
                         <span class="mm-pill warn">⚠ Higher latency</span>
                       </span>
-                      <span class="mm-check-blue" data-check></span>
+                      <span class="mm-row-meta"><span class="mm-sub-effort-hint" data-effort-hint="Max">Max · ≤9 web</span><span class="mm-check-blue" data-check></span></span>
                     </button>
                   </div>
                 </div>
@@ -3745,7 +4003,7 @@
                 </div>
                 <div class="mm-divider"></div>
                 <div class="mm-footer-note">
-                  Models are loaded directly from your local Ollama server.
+                  Local Ollama and Groq Cloud models.
                 </div>
               </div>
             </div>
@@ -4063,11 +4321,16 @@
       isGenerating: false,
       mode: "chat",
       effort: "Medium",
+      webMode: "auto",
+      thinkEnabled: false,
+      showThinkingTrace: false,
       incognito: false,
       lastPromptModel: null,
       chatTitleManuallySet: false,
       modelCapabilities: {},
+      modelMeta: {},
       effortOptions: {},
+      effortSearch: {},
       autoScroll: true,
       chatPinned: false,
       chatFavorite: false,
@@ -4090,8 +4353,18 @@
       modelSelect: document.getElementById("modelSelect"),
       activeModelBadge: document.getElementById("activeModelBadge"),
       showThinking: document.getElementById("showThinking"),
+      useGroqRouter: document.getElementById("useGroqRouter"),
+      searchProviderStatus: document.getElementById("searchProviderStatus"),
+      useBloodBrowser: document.getElementById("useBloodBrowser"),
+      bloodBrowserLabel: document.getElementById("bloodBrowserLabel"),
+      webModeBtn: document.getElementById("webModeBtn"),
+      webModeLabel: document.getElementById("webModeLabel"),
       voiceEngineSelect: document.getElementById("voiceEngineSelect"),
       voiceLangSelect: document.getElementById("voiceLangSelect"),
+      groqCloudStatus: document.getElementById("groqCloudStatus"),
+      groqApiKeyInput: document.getElementById("groqApiKeyInput"),
+      groqKeySaveBtn: document.getElementById("groqKeySaveBtn"),
+      groqKeyClearBtn: document.getElementById("groqKeyClearBtn"),
       systemPrompt: document.getElementById("systemPrompt"),
       statMessages: document.getElementById("statMessages"),
       statLatency: document.getElementById("statLatency"),
@@ -4188,9 +4461,64 @@
         .replace(/'/g, "&#39;");
     }
 
-    function renderMarkdown(text) {
+    function extractBottomCitations(htmlStr, sources) {
+      if (!Array.isArray(sources) || sources.length === 0) {
+        return { text: htmlStr, footer: "" };
+      }
+      // Protect inline <code>...</code> spans so bracketed numbers in code are never stripped.
+      const codeSpans = [];
+      let out = htmlStr.replace(/<code>[\s\S]*?<\/code>/g, (m) => {
+        const i = codeSpans.length;
+        codeSpans.push(m);
+        return `@@INLINE_CODE_${i}@@`;
+      });
+
+      const usedNums = [];
+      const seenNums = new Set();
+      const citeGroupRe = /(\s*)((?:\[\d+(?:\s*,\s*\d+)*\])(?:\s*,?\s*\[\d+(?:\s*,\s*\d+)*\])*)([.,;:!?])?/g;
+      out = out.replace(citeGroupRe, (full, leadSpace, group, punct) => {
+        const nums = [];
+        const re = /\d+/g;
+        let m;
+        while ((m = re.exec(group)) !== null) {
+          const n = parseInt(m[0], 10);
+          if (n >= 1 && n <= sources.length) nums.push(n);
+        }
+        if (!nums.length) return full;
+        for (const n of nums) {
+          if (!seenNums.has(n)) {
+            seenNums.add(n);
+            usedNums.push(n);
+          }
+        }
+        return punct || "";
+      });
+
+      codeSpans.forEach((span, i) => {
+        out = out.replace(`@@INLINE_CODE_${i}@@`, span);
+      });
+
+      const seenDomains = new Set();
+      const pills = [];
+      for (const n of usedNums) {
+        const src = sources[n - 1];
+        if (!src || !src.url) continue;
+        const label = (src.domain || "").trim() || src.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
+        const key = label.toLowerCase();
+        if (seenDomains.has(key)) continue;
+        seenDomains.add(key);
+        const safeHref = /^https?:\/\//i.test(src.url) ? escapeHtml(src.url) : "#";
+        const tip = escapeHtml(src.title ? `${src.title}${src.published ? ` (${src.published})` : ""}` : label);
+        pills.push(`<a class="cite-pill" href="${safeHref}" target="_blank" rel="noopener noreferrer" title="${tip}">${escapeHtml(label)}</a>`);
+      }
+
+      const footer = pills.length ? `<div class="cite-refs-row">${pills.join("")}</div>` : "";
+      return { text: out, footer };
+    }
+
+    function renderMarkdown(text, sources = null) {
       const codeBlocks = [];
-      let safe = text.replace(/```([a-zA-Z0-9_+-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+      let safe = (text || "").replace(/```([a-zA-Z0-9_+-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
         const idx = codeBlocks.length;
         const label = escapeHtml(lang || "code");
         const escapedCode = escapeHtml(code.replace(/\n$/, ""));
@@ -4210,6 +4538,12 @@
       safe = safe.replace(/`([^`\n]+)`/g, "<code>$1</code>");
       safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
       safe = safe.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+      let citeFooter = "";
+      if (Array.isArray(sources) && sources.length > 0) {
+        const extracted = extractBottomCitations(safe, sources);
+        safe = extracted.text;
+        citeFooter = extracted.footer;
+      }
 
       // Paragraphs & simple lists
       const lines = safe.split("\n");
@@ -4236,7 +4570,7 @@
       codeBlocks.forEach((block, idx) => {
         html = html.replace(`@@CODE_BLOCK_${idx}@@`, block);
       });
-      return html;
+      return html + citeFooter;
     }
 
     window.copyCode = function (btn) {
@@ -4338,11 +4672,40 @@
     function updateEffortUI() {
       el.composerEffortLabel.textContent = state.effort;
       el.effortCurrentLabel.textContent = state.effort;
+      const webOff = state.webMode === "off";
+      const hintMap = {
+        Low: webOff ? "Fast · direct" : "Fast · direct",
+        Medium: webOff ? "Balanced · no web" : "Balanced · ≤3 web",
+        High: webOff ? "Thorough · no web" : "Thorough · ≤5 web",
+        Extra: webOff ? "Deep · no web" : "Deep · ≤7 web",
+        Max: webOff ? "Max · no web" : "Max · ≤9 web",
+      };
       el.effortSubmenu.querySelectorAll(".mm-sub-item").forEach((item) => {
-        const active = item.dataset.effort === state.effort;
+        const eff = item.dataset.effort;
+        const active = eff === state.effort;
         const check = item.querySelector("[data-check]");
         if (check) check.textContent = active ? "✓" : "";
+        const hintEl = item.querySelector("[data-effort-hint]");
+        if (hintEl && hintMap[eff]) hintEl.textContent = hintMap[eff];
       });
+    }
+
+    function updateWebModeUI() {
+      if (!el.webModeBtn || !el.webModeLabel) return;
+      const mode = ["auto", "on", "off"].includes(state.webMode) ? state.webMode : "auto";
+      state.webMode = mode;
+      const labels = { auto: "Auto", on: "On", off: "Off" };
+      const tips = {
+        auto: "Web search: Auto (searches only when needed). Click to cycle Auto / On / Off.",
+        on: "Web search: On (always searches web). Click to cycle Auto / On / Off.",
+        off: "Web search: Off (no web requests). Click to cycle Auto / On / Off.",
+      };
+      el.webModeLabel.textContent = labels[mode];
+      el.webModeBtn.classList.remove("mode-auto", "mode-on", "mode-off");
+      el.webModeBtn.classList.add(`mode-${mode}`);
+      el.webModeBtn.title = tips[mode];
+      el.webModeBtn.setAttribute("aria-label", `Web search mode: ${labels[mode]}`);
+      updateEffortUI();
     }
 
     function generateChatId() {
@@ -4429,21 +4792,67 @@
       return el.modelSelect.value || state.lastPromptModel || "lfm2.5-thinking:latest";
     }
 
-    function updateThinkingCapabilityUI(modelName) {
-      const caps = state.modelCapabilities && state.modelCapabilities[modelName];
-      const known = Array.isArray(caps);
-      const supportsThinking = !known || caps.includes("thinking");
-      el.thinkToggleBtn.disabled = !supportsThinking;
-      if (!supportsThinking) {
-        el.thinkToggleBtn.title = `${modelName} does not report thinking capability (trace display unavailable)`;
-        el.thinkToggleBtn.classList.remove("active");
-        el.thinkToggleBtn.setAttribute("aria-pressed", "false");
-        el.showThinking.checked = false;
-      } else {
-        el.thinkToggleBtn.title = "Show or hide returned reasoning traces (display only)";
-        el.thinkToggleBtn.classList.toggle("active", el.showThinking.checked);
-        el.thinkToggleBtn.setAttribute("aria-pressed", String(el.showThinking.checked));
+    function getThinkControlState(meta, thinkEnabled) {
+      if (!meta || typeof meta !== "object") {
+        return {
+          disabled: false,
+          active: Boolean(thinkEnabled),
+          effortManaged: false,
+          title: "Toggle thinking mode for supported models",
+          sendThink: Boolean(thinkEnabled),
+        };
       }
+      const mode = meta.thinking_mode;
+      if (mode === "none") {
+        return {
+          disabled: true,
+          active: false,
+          effortManaged: false,
+          title: "This model does not support thinking mode",
+          sendThink: null,
+        };
+      }
+      if (mode === "effort") {
+        return {
+          disabled: false,
+          active: true,
+          effortManaged: true,
+          title: "Reasoning depth is controlled by Effort (low / medium / high)",
+          sendThink: null,
+        };
+      }
+      if (mode === "always") {
+        return {
+          disabled: false,
+          active: true,
+          effortManaged: true,
+          title: "Reasoning is always on for this model",
+          sendThink: null,
+        };
+      }
+      return {
+        disabled: false,
+        active: Boolean(thinkEnabled),
+        effortManaged: false,
+        title: thinkEnabled
+          ? "Thinking ON (model reasons before answering). Click to turn off."
+          : "Thinking OFF (faster direct answer). Click to turn on.",
+        sendThink: Boolean(thinkEnabled),
+      };
+    }
+
+    function updateThinkingCapabilityUI(modelName) {
+      const meta = state.modelMeta && state.modelMeta[modelName];
+      const fallbackCaps = state.modelCapabilities && state.modelCapabilities[modelName];
+      const resolvedMeta = meta || (Array.isArray(fallbackCaps)
+        ? { thinking_mode: fallbackCaps.includes("thinking") ? "toggle" : "none" }
+        : null);
+      const ctrl = getThinkControlState(resolvedMeta, state.thinkEnabled);
+      el.thinkToggleBtn.disabled = ctrl.disabled;
+      el.thinkToggleBtn.title = ctrl.title;
+      el.thinkToggleBtn.classList.toggle("active", ctrl.active && !ctrl.effortManaged);
+      el.thinkToggleBtn.classList.toggle("is-effort-managed", ctrl.effortManaged);
+      el.thinkToggleBtn.setAttribute("aria-pressed", String(ctrl.active));
     }
 
     function setActiveModel(modelName, { trackSwitchDivider = true } = {}) {
@@ -4540,6 +4949,12 @@
     }
 
     function renderStreamSnapshotIntoUI(stream, ui) {
+      if (Array.isArray(stream.sources) && stream.sources.length) {
+        renderSourcesBox(ui.sourcesBox, stream.sources, stream.verification);
+      }
+      if (stream.lastStatus && !stream.sawAnswer) {
+        ui.procLabel.textContent = stream.lastStatus;
+      }
       const { thinking, answer } = splitThinkTags(stream.rawContent, stream.apiThinking);
       if (thinking) {
         ui.thinkContent.classList.remove("is-empty");
@@ -4558,9 +4973,9 @@
         const totalSecs = Math.max(1, Math.round((performance.now() - stream.startedAt) / 1000));
         ui.procLabel.textContent = `Thought for ${totalSecs}s`;
         ui.procTimer.textContent = "";
-        ui.thinkBox.style.display = (thinking && el.showThinking.checked) ? "block" : "none";
+        ui.thinkBox.style.display = (thinking && state.showThinkingTrace) ? "block" : "none";
         ui.thinkBox.open = false;
-        ui.answerEl.innerHTML = renderMarkdown(answer);
+        ui.answerEl.innerHTML = renderMarkdown(answer, stream.sources);
       }
     }
 
@@ -4603,21 +5018,31 @@
       }
     }
 
+    function isGroqModelName(name) {
+      return /^groq:/i.test(String(name || ""));
+    }
+
+    function formatModelDisplayName(name) {
+      const s = String(name || "");
+      return isGroqModelName(s) ? s.slice(5) : s;
+    }
+
     function syncComposerModelMenu(models) {
       const selected = el.modelSelect.value;
-      const isCloud = selected.toLowerCase().includes("cloud");
-      el.composerModelLabel.textContent = selected || "No model";
-      el.mmActiveName.textContent = selected || "No model installed";
+      const isGroq = isGroqModelName(selected);
+      const isCloud = isGroq || selected.toLowerCase().includes("cloud");
+      el.composerModelLabel.textContent = selected ? formatModelDisplayName(selected) : "No model";
+      el.mmActiveName.textContent = selected ? formatModelDisplayName(selected) : "No model installed";
       el.mmActiveSub.textContent = selected
-        ? (isCloud ? "Cloud model via Ollama" : "Local Ollama model")
-        : "Run ollama pull to add a model";
+        ? (isGroq ? "Cloud model via Groq API" : (isCloud ? "Cloud model via Ollama" : "Local Ollama model"))
+        : "Run ollama pull or add a Groq API key";
       el.modelsCountLabel.textContent = models && models.length ? `${models.length}` : "";
       el.moreModelsSubmenu.innerHTML = "";
 
       if (!models || models.length === 0) {
         const empty = document.createElement("div");
         empty.className = "mm-sub-desc";
-        empty.textContent = "No models installed in Ollama.";
+        empty.textContent = "No models available.";
         el.moreModelsSubmenu.appendChild(empty);
         return;
       }
@@ -4635,13 +5060,14 @@
 
         const nameSpan = document.createElement("span");
         nameSpan.className = "name";
-        nameSpan.textContent = m;
+        nameSpan.textContent = formatModelDisplayName(m);
         left.appendChild(nameSpan);
 
+        const mGroq = isGroqModelName(m);
+        const mCloud = mGroq || m.toLowerCase().includes("cloud");
         const tag = document.createElement("span");
-        const mCloud = m.toLowerCase().includes("cloud");
         tag.className = mCloud ? "mm-pill cloud" : "mm-pill";
-        tag.textContent = mCloud ? "Cloud" : "Local";
+        tag.textContent = mGroq ? "Groq" : (mCloud ? "Cloud" : "Local");
         left.appendChild(tag);
 
         btn.appendChild(left);
@@ -4670,39 +5096,116 @@
         .filter(Boolean);
     }
 
+    function updateCloudStatusUI(cloud) {
+      if (el.groqCloudStatus) {
+        if (cloud && cloud.groq_configured) {
+          el.groqCloudStatus.textContent = `Groq: Configured (${cloud.groq_key_hint || "saved"})`;
+          el.groqCloudStatus.style.color = "#15803d";
+        } else {
+          el.groqCloudStatus.textContent = "Groq: Not configured";
+          el.groqCloudStatus.style.color = "#6b7280";
+        }
+      }
+    }
+
+    async function saveCloudKey(provider, inputEl, statusEl, clear = false) {
+      const apiKey = clear ? "" : (inputEl?.value || "").trim();
+      if (!clear && !apiKey) return;
+      try {
+        const res = await fetch("/api/cloud/config", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(clear ? { provider, clear: true } : { provider, api_key: apiKey }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        if (inputEl) inputEl.value = "";
+        updateCloudStatusUI(data.cloud);
+        await checkStatus();
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = `Failed to update ${provider} key: ${err.message}`;
+          statusEl.style.color = "#b91c1c";
+        }
+      }
+    }
+
+    el.groqKeySaveBtn?.addEventListener("click", () => saveCloudKey("groq", el.groqApiKeyInput, el.groqCloudStatus, false));
+    el.groqKeyClearBtn?.addEventListener("click", () => saveCloudKey("groq", el.groqApiKeyInput, el.groqCloudStatus, true));
+
     async function checkStatus() {
       el.statusDot.className = "dot";
       el.statusText.textContent = "Checking Ollama…";
       try {
         const res = await fetch("/api/status");
         const data = await res.json();
-        if (data.connected) {
+        const cloud = data.cloud || {};
+        const cloudModels = Array.isArray(cloud.models) ? cloud.models : [];
+        updateCloudStatusUI(cloud);
+        const localModels = Array.isArray(data.models) ? data.models : [];
+        const allModels = [...cloudModels, ...localModels.filter((m) => !cloudModels.includes(m))];
+
+        if (data.connected || cloudModels.length > 0) {
           el.statusDot.className = "dot online";
-          el.statusText.textContent = `Connected (${data.models.length} model${data.models.length === 1 ? "" : "s"})`;
+          if (data.connected && cloudModels.length > 0) {
+            el.statusText.textContent = `Connected (${localModels.length} local · ${cloudModels.length} cloud)`;
+          } else if (data.connected) {
+            el.statusText.textContent = `Connected (${localModels.length} model${localModels.length === 1 ? "" : "s"})`;
+          } else {
+            el.statusText.textContent = `Cloud ready (${cloudModels.length} models · Ollama offline)`;
+          }
           const prev = el.modelSelect.value;
           el.modelSelect.innerHTML = "";
-          if (data.models.length === 0) {
+          if (allModels.length === 0) {
             const opt = document.createElement("option");
             opt.value = "";
             opt.textContent = "No models installed";
             el.modelSelect.appendChild(opt);
           } else {
-            data.models.forEach((m) => {
+            allModels.forEach((m) => {
               const opt = document.createElement("option");
               opt.value = m;
-              opt.textContent = m;
+              opt.textContent = isGroqModelName(m) ? `${formatModelDisplayName(m)} (Groq)` : m;
               el.modelSelect.appendChild(opt);
             });
           }
           state.modelCapabilities = data.model_capabilities || {};
+          state.modelMeta = data.model_meta || {};
           state.effortOptions = data.effort_options || {};
+          state.effortSearch = data.effort_search || {};
+          if (el.searchProviderStatus && data.search) {
+            if (data.rag && data.rag.enabled) {
+              const provs = Array.isArray(data.rag.providers) ? data.rag.providers : [];
+              const healthy = provs.filter((p) => p.configured && p.healthy).length;
+              const configured = provs.filter((p) => p.configured).length;
+              el.searchProviderStatus.textContent = `Search: Free Local RAG (${healthy}/${configured} providers · ₹0)`;
+              el.searchProviderStatus.title = `Primary: ${data.rag.primary_model || "—"} | Secondary: ${data.rag.secondary_model || "—"} | Single-model guard: ${data.rag.enforce_single_model ? "on" : "off"}`;
+            } else {
+              const sp = data.search.active_provider || "stdlib";
+              el.searchProviderStatus.textContent = sp === "tavily"
+                ? "Search: Tavily API"
+                : (sp === "brave" ? "Search: Brave Search API" : "Search: Stdlib (zero-key)");
+            }
+          }
+          if (el.useBloodBrowser && el.bloodBrowserLabel && data.blood_browser) {
+            const bb = data.blood_browser;
+            el.useBloodBrowser.disabled = !bb.installed;
+            if (!bb.installed) {
+              el.useBloodBrowser.checked = false;
+              el.bloodBrowserLabel.textContent = "Blood Browser (not installed)";
+            } else {
+              if (bb.enabled_by_env) el.useBloodBrowser.checked = true;
+              el.bloodBrowserLabel.textContent = "Blood Browser reader (experimental)";
+            }
+          }
           const activeChat = state.chats.find((c) => c.id === state.activeChatId);
-          const preferredModel = (activeChat && data.models.includes(activeChat.model))
+          const preferredModel = (activeChat && allModels.includes(activeChat.model))
             ? activeChat.model
-            : (data.models.includes(prev) ? prev : data.default_model);
+            : (allModels.includes(prev) ? prev : (data.default_model && allModels.includes(data.default_model) ? data.default_model : allModels[0]));
           setActiveModel(preferredModel, { trackSwitchDivider: false });
-          syncSideChatModelOptions(data.models);
-          syncDeepWorkModels(data.models);
+          updateWebModeUI();
+          syncSideChatModelOptions(allModels);
+          syncDeepWorkModels(allModels);
           syncVoiceEngineOptions(data.asr);
         } else {
           el.statusDot.className = "dot offline";
@@ -5085,9 +5588,27 @@
 
       const details = document.createElement("div");
       details.className = "response-details";
+      const srcSummary = Array.isArray(meta.sources) && meta.sources.length
+        ? `${meta.sources.length} (${meta.searchProvider || "web"})`
+        : "None";
+      const verStatus = meta.verificationStatus || (meta.verification && meta.verification.overall_status) || (Array.isArray(meta.sources) && meta.sources.length ? "Unrated" : "Local knowledge");
+      const relLevel = meta.confidence || (meta.verification && meta.verification.confidence) || "—";
+      const lastChk = meta.lastChecked || (meta.verification && meta.verification.last_checked) || "—";
+      const invalidCites = meta.citationCheck && Array.isArray(meta.citationCheck.invalid_indices) && meta.citationCheck.invalid_indices.length
+        ? `Stripped ${meta.citationCheck.invalid_indices.length}`
+        : "OK";
       details.innerHTML = `
         <div class="response-details-title">Response details</div>
         <div class="detail-row"><span>Model</span><span class="val" title="${escapeHtml(meta.model)}">${escapeHtml(meta.model)}</span></div>
+        <div class="detail-row"><span>Effort</span><span class="val">${escapeHtml(meta.effort || state.effort)}</span></div>
+        <div class="detail-row"><span>Reasoning</span><span class="val">${escapeHtml(meta.reasoningEffort || "default")}</span></div>
+        <div class="detail-row"><span>Web mode</span><span class="val">${escapeHtml(meta.webMode || "auto")}</span></div>
+        <div class="detail-row"><span>Search</span><span class="val">${escapeHtml(meta.searchDecision || "—")}</span></div>
+        <div class="detail-row"><span>Verification</span><span class="val">${escapeHtml(verStatus)}</span></div>
+        <div class="detail-row"><span>Reliability</span><span class="val">${escapeHtml(relLevel)}</span></div>
+        <div class="detail-row"><span>Sources</span><span class="val">${escapeHtml(srcSummary)}</span></div>
+        <div class="detail-row"><span>Citations</span><span class="val">${escapeHtml(invalidCites)}</span></div>
+        <div class="detail-row"><span>Last checked</span><span class="val">${escapeHtml(String(lastChk).slice(0, 19).replace("T", " "))}</span></div>
         <div class="detail-row"><span>Time taken</span><span class="val">${meta.latencySec.toFixed(1)}s</span></div>
         <div class="detail-row"><span>Tokens used</span><span class="val">${meta.evalCount ? meta.evalCount : "—"}</span></div>
         <div class="detail-row"><span>Speed</span><span class="val">${meta.tokPerSec ? meta.tokPerSec.toFixed(1) + " tok/s" : "—"}</span></div>
@@ -5186,6 +5707,10 @@
       thinkBox.appendChild(thinkSummary);
       thinkBox.appendChild(thinkContent);
 
+      const sourcesBox = document.createElement("details");
+      sourcesBox.className = "sources-box";
+      sourcesBox.style.display = "none";
+
       const answerEl = document.createElement("div");
       answerEl.className = "answer-content";
 
@@ -5193,6 +5718,7 @@
       actionsEl.className = "msg-actions";
 
       bubble.appendChild(thinkBox);
+      bubble.appendChild(sourcesBox);
       bubble.appendChild(answerEl);
       bubble.appendChild(actionsEl);
 
@@ -5200,7 +5726,89 @@
       el.chatScroll.appendChild(row);
       scrollToBottom(true);
 
-      return { row, thinkBox, thinkSummary, procLabel, procTimer, thinkContent, answerEl, actionsEl };
+      return { row, thinkBox, thinkSummary, procLabel, procTimer, thinkContent, sourcesBox, answerEl, actionsEl };
+    }
+
+    function renderSourcesBox(sourcesBox, sources, verification = null) {
+      if (!sourcesBox || !Array.isArray(sources) || sources.length === 0) {
+        if (sourcesBox) sourcesBox.style.display = "none";
+        return;
+      }
+      sourcesBox.innerHTML = "";
+      const summary = document.createElement("summary");
+      let badgeHtml = "";
+      if (verification && verification.overall_status) {
+        const rawSt = String(verification.overall_status);
+        const stCls = rawSt === "VERIFIED" ? "v-verified"
+          : (rawSt === "PARTIALLY_VERIFIED" ? "v-partial"
+            : (rawSt === "CONFLICTING" ? "v-conflicting"
+              : (rawSt === "OUTDATED" ? "v-outdated" : "v-unverified")));
+        const conf = String(verification.confidence || "Insufficient");
+        const cCls = `c-${conf.toLowerCase()}`;
+        const stLabel = rawSt.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+        badgeHtml = `<span class="verify-badge ${stCls}">${escapeHtml(stLabel)}</span><span class="verify-badge ${cCls}">${escapeHtml(conf)}</span>`;
+      }
+      summary.innerHTML = `<span>Searched the web (${sources.length} source${sources.length === 1 ? "" : "s"})${badgeHtml}</span><span class="proc-chevron"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg></span>`;
+
+      const list = document.createElement("div");
+      list.className = "sources-list";
+
+      if (verification && verification.overall_status) {
+        const note = document.createElement("div");
+        note.className = "verify-panel-note";
+        const ind = verification.independent_groups ?? "—";
+        const checked = verification.last_checked ? String(verification.last_checked).slice(0, 19).replace("T", " ") + " UTC" : "—";
+        note.textContent = `Independent groups: ${ind} · Last checked: ${checked}`;
+        list.appendChild(note);
+
+        if (Array.isArray(verification.contradictions) && verification.contradictions.length) {
+          const cbox = document.createElement("div");
+          cbox.className = "verify-contra-box";
+          cbox.innerHTML = `<strong>Contradictions detected:</strong> ` + verification.contradictions
+            .map((c) => escapeHtml(c.summary || c.topic)).join(" • ");
+          list.appendChild(cbox);
+        }
+      }
+
+      sources.forEach((src, i) => {
+        const entry = document.createElement("div");
+        entry.className = "source-entry";
+        const a = document.createElement("a");
+        a.className = "source-item";
+        a.href = src.url || "#";
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        const pub = src.published || (src.published_at ? String(src.published_at).slice(0, 10) : "pub: unknown");
+        const meta = src.domain ? `${src.domain} · ${pub}` : pub;
+        a.innerHTML = `<span class="source-title">[${i + 1}] ${escapeHtml(src.title || src.url)}</span><span class="source-domain">${escapeHtml(meta)}</span>`;
+        entry.appendChild(a);
+
+        if (src.snippet || src.source_type || src.retrieved_at) {
+          const det = document.createElement("details");
+          det.className = "source-evidence";
+          const sm = document.createElement("summary");
+          const tags = [src.source_type, src.freshness_status, src.extraction_mode].filter(Boolean).join(" · ");
+          sm.textContent = `Inspect evidence${tags ? ` (${tags})` : ""}`;
+          det.appendChild(sm);
+          if (src.snippet) {
+            const p = document.createElement("p");
+            p.textContent = String(src.snippet).slice(0, 700);
+            det.appendChild(p);
+          }
+          const ml = document.createElement("div");
+          ml.className = "source-meta-line";
+          const retTxt = src.retrieved_at ? `Retrieved: ${String(src.retrieved_at).slice(0, 19).replace("T", " ")} UTC` : "";
+          const grpTxt = src.syndication_group ? `Group: ${src.syndication_group}` : "";
+          const tierTxt = src.authority_tier ? `Tier ${src.authority_tier}` : "";
+          ml.textContent = [tierTxt, grpTxt, retTxt, src.injection_flagged ? "⚠ injection sanitized" : ""].filter(Boolean).join(" · ");
+          if (ml.textContent) det.appendChild(ml);
+          entry.appendChild(det);
+        }
+        list.appendChild(entry);
+      });
+      sourcesBox.appendChild(summary);
+      sourcesBox.appendChild(list);
+      sourcesBox.style.display = "block";
     }
 
     function setGenerating(active) {
@@ -5253,11 +5861,20 @@
       const startedAt = performance.now();
       const controller = new AbortController();
 
+      const usedEffort = state.effort;
+      const usedWebMode = state.webMode || "auto";
+      const usedThinkCtrl = getThinkControlState(state.modelMeta[model], state.thinkEnabled);
       const stream = {
         key: streamKey,
         chatId: reqChatId,
         isIncognito,
         model,
+        effort: usedEffort,
+        webMode: usedWebMode,
+        streamMeta: null,
+        doneReason: null,
+        sources: [],
+        lastStatus: "",
         controller,
         startedAt,
         timerId: null,
@@ -5327,7 +5944,7 @@
         stream.ui.thinkBox.classList.remove("is-processing");
         stream.ui.procLabel.textContent = `Thought for ${totalSecs}s`;
         stream.ui.procTimer.textContent = "";
-        if (!hasThinking || !el.showThinking.checked) {
+        if (!hasThinking || !state.showThinkingTrace) {
           stream.ui.thinkBox.open = false;
           stream.ui.thinkBox.style.display = "none";
         } else {
@@ -5336,15 +5953,22 @@
       };
 
       try {
+        const reqBody = {
+          model,
+          messages: payloadMessages,
+          mode: state.mode,
+          effort: state.effort,
+          web_mode: usedWebMode,
+          use_groq_router: Boolean(el.useGroqRouter && el.useGroqRouter.checked),
+          use_blood_browser: Boolean(el.useBloodBrowser && !el.useBloodBrowser.disabled && el.useBloodBrowser.checked),
+        };
+        if (usedThinkCtrl.sendThink !== null) {
+          reqBody.think = usedThinkCtrl.sendThink;
+        }
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            model,
-            messages: payloadMessages,
-            mode: state.mode,
-            effort: state.effort,
-          }),
+          body: JSON.stringify(reqBody),
           signal: controller.signal,
         });
 
@@ -5364,6 +5988,33 @@
             stream.streamErrorMsg = String(chunk.error);
             return;
           }
+          if (chunk && Array.isArray(chunk.sources)) {
+            stream.sources = chunk.sources;
+            if (stream.ui && isShowingThisChat()) {
+              renderSourcesBox(stream.ui.sourcesBox, stream.sources, stream.verification);
+            }
+          }
+          if (chunk && chunk.verification && typeof chunk.verification === "object") {
+            stream.verification = chunk.verification;
+            if (stream.ui && isShowingThisChat() && Array.isArray(stream.sources) && stream.sources.length) {
+              renderSourcesBox(stream.ui.sourcesBox, stream.sources, stream.verification);
+            }
+          }
+          if (chunk && chunk.query_analysis && typeof chunk.query_analysis === "object") {
+            stream.queryAnalysis = chunk.query_analysis;
+          }
+          if (chunk && chunk.citation_check && typeof chunk.citation_check === "object") {
+            stream.citationCheck = chunk.citation_check;
+          }
+          if (chunk && chunk.meta && typeof chunk.meta === "object") {
+            stream.streamMeta = chunk.meta;
+          }
+          if (chunk && chunk.status) {
+            stream.lastStatus = String(chunk.status);
+            if (stream.ui && isShowingThisChat() && !stream.sawAnswer) {
+              stream.ui.procLabel.textContent = stream.lastStatus;
+            }
+          }
           const msg = chunk.message || {};
           if (msg.thinking) stream.apiThinking += msg.thinking;
           if (msg.content) stream.rawContent += msg.content;
@@ -5371,6 +6022,7 @@
           if (chunk.done) {
             stream.evalCount = chunk.eval_count || 0;
             stream.evalDurationNs = chunk.eval_duration || 0;
+            if (chunk.done_reason) stream.doneReason = String(chunk.done_reason);
           }
 
           if (stream.ui && isShowingThisChat()) {
@@ -5388,7 +6040,7 @@
                 stopProcessingTimer(Boolean(thinking));
                 stream.ui.thinkBox.open = false;
               }
-              stream.ui.answerEl.innerHTML = renderMarkdown(answer);
+              stream.ui.answerEl.innerHTML = renderMarkdown(answer, stream.sources);
             }
             scrollToBottom();
           }
@@ -5414,26 +6066,46 @@
         const latencySec = (performance.now() - startedAt) / 1000;
         const { thinking, answer } = splitThinkTags(stream.rawContent, stream.apiThinking);
         const finalAnswer = answer.trim() || stream.rawContent.trim();
+        const displayAnswer = finalAnswer || (
+          thinking
+            ? `Stopped before writing a final answer (${stream.doneReason || "token limit"}) — this model used its entire token budget on reasoning. Expand the thought box, turn off Think, or raise Effort.`
+            : "(Empty response)"
+        );
 
         stopProcessingTimer(Boolean(thinking));
         if (stream.ui && isShowingThisChat()) {
+          if (!finalAnswer && thinking) {
+            stream.ui.thinkBox.style.display = "block";
+          }
           stream.ui.thinkBox.open = false;
-          stream.ui.answerEl.innerHTML = renderMarkdown(finalAnswer || "(Empty response)");
+          stream.ui.answerEl.innerHTML = renderMarkdown(displayAnswer, stream.sources);
         }
 
         const tokPerSec = stream.evalCount && stream.evalDurationNs
           ? stream.evalCount / (stream.evalDurationNs / 1e9)
           : null;
         const generatedAt = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+        const sm = stream.streamMeta || {};
         const metaObj = {
           model,
+          effort: sm.effort || usedEffort,
+          webMode: sm.web_mode || usedWebMode,
+          searchDecision: sm.search_decision || "—",
+          searchProvider: sm.search_provider || "none",
+          reasoningEffort: sm.reasoning_effort || "default",
+          verificationStatus: sm.verification_status || (stream.verification && stream.verification.overall_status) || null,
+          confidence: sm.confidence || (stream.verification && stream.verification.confidence) || null,
+          lastChecked: sm.last_checked || (stream.verification && stream.verification.last_checked) || null,
+          verification: stream.verification || null,
+          citationCheck: stream.citationCheck || null,
+          sources: stream.sources,
           latencySec,
           evalCount: stream.evalCount,
           tokPerSec,
           generatedAt,
         };
 
-        finalizeAssistantRecord({ role: "assistant", content: finalAnswer }, metaObj, thinking || "");
+        finalizeAssistantRecord({ role: "assistant", content: displayAnswer }, metaObj, thinking || "");
       } catch (err) {
         if (stream.timerId) {
           clearInterval(stream.timerId);
@@ -5525,14 +6197,13 @@
     });
 
     function applyThinkingVisibility(enabled) {
-      el.showThinking.checked = enabled;
-      el.thinkToggleBtn.classList.toggle("active", enabled);
-      el.thinkToggleBtn.setAttribute("aria-pressed", String(enabled));
+      state.showThinkingTrace = Boolean(enabled);
+      el.showThinking.checked = state.showThinkingTrace;
       document.querySelectorAll("details.thinking-box").forEach((box) => {
         if (box.classList.contains("is-processing")) return;
         const content = box.querySelector(".thinking-content");
         if (content && !content.classList.contains("is-empty") && content.textContent.trim()) {
-          box.style.display = enabled ? "block" : "none";
+          box.style.display = state.showThinkingTrace ? "block" : "none";
         }
       });
     }
@@ -5542,8 +6213,43 @@
     });
 
     el.thinkToggleBtn.addEventListener("click", () => {
-      applyThinkingVisibility(!el.showThinking.checked);
+      const model = getActiveModel();
+      const ctrl = getThinkControlState(state.modelMeta[model], state.thinkEnabled);
+      if (ctrl.disabled) return;
+      if (ctrl.effortManaged) {
+        // On effort-managed or always-thinking models, clicking toggles trace display cleanly.
+        applyThinkingVisibility(!state.showThinkingTrace);
+        showBriefHint(ctrl.title, 2200);
+        return;
+      }
+      state.thinkEnabled = !state.thinkEnabled;
+      // Show thought trace automatically when the user explicitly turns Think ON.
+      if (state.thinkEnabled && !state.showThinkingTrace) {
+        applyThinkingVisibility(true);
+      }
+      updateThinkingCapabilityUI(model);
+      syncActiveChatToStore();
     });
+
+    el.webModeBtn?.addEventListener("click", () => {
+      const order = ["auto", "on", "off"];
+      const next = order[(order.indexOf(state.webMode) + 1) % order.length];
+      state.webMode = next;
+      updateWebModeUI();
+      syncActiveChatToStore();
+      showBriefHint(`Web search: ${next.toUpperCase()}`, 1600);
+    });
+
+    if (el.useGroqRouter) {
+      try {
+        el.useGroqRouter.checked = localStorage.getItem("concive_use_groq_router") === "1";
+      } catch {}
+      el.useGroqRouter.addEventListener("change", () => {
+        try {
+          localStorage.setItem("concive_use_groq_router", el.useGroqRouter.checked ? "1" : "0");
+        } catch {}
+      });
+    }
 
     // Voice input: Real-time streaming TinyASR + optional faster-whisper batch mode
     let activeRecorder = null;
@@ -5959,9 +6665,12 @@
         el.composerModelMenu.classList.remove("open");
         el.composerModelBtn.setAttribute("aria-expanded", "false");
         const opts = state.effortOptions && state.effortOptions[state.effort];
+        const scfg = state.effortSearch && state.effortSearch[state.effort];
+        const searchPart = scfg ? `${scfg.summary} · ` : "";
         el.streamHint.textContent = opts
-          ? `Effort: ${state.effort} (temp ${opts.temperature}, max ${opts.num_predict} tok, ctx ${opts.num_ctx})`
+          ? `Effort: ${state.effort} (${searchPart}temp ${opts.temperature}, max ${opts.num_predict} tok, ctx ${opts.num_ctx})`
           : `Effort set to ${state.effort}.`;
+        syncActiveChatToStore();
         setTimeout(() => {
           if (!state.isGenerating) el.streamHint.textContent = "";
         }, 2000);
@@ -6514,6 +7223,9 @@
         <div class="response-details-title">Response details</div>
         <div class="detail-row"><span>Chat ID</span><span class="val">${escapeHtml(serial)}</span></div>
         <div class="detail-row"><span>Model</span><span class="val" title="${escapeHtml(meta.model || tab.model)}">${escapeHtml(meta.model || tab.model)}</span></div>
+        <div class="detail-row"><span>Effort</span><span class="val">${escapeHtml(meta.effort || state.effort)}</span></div>
+        <div class="detail-row"><span>Reasoning</span><span class="val">${escapeHtml(meta.reasoningEffort || "default")}</span></div>
+        <div class="detail-row"><span>Search</span><span class="val">${escapeHtml(meta.searchDecision || "—")}</span></div>
         <div class="detail-row"><span>Time taken</span><span class="val">${meta.latencySec != null ? meta.latencySec.toFixed(1) + "s" : "—"}</span></div>
         <div class="detail-row"><span>Tokens used</span><span class="val">${meta.evalCount ? meta.evalCount : "—"}</span></div>
         <div class="detail-row"><span>Speed</span><span class="val">${meta.tokPerSec ? meta.tokPerSec.toFixed(1) + " tok/s" : "—"}</span></div>
@@ -6628,7 +7340,7 @@
             body.innerHTML = `<span class="sc-thinking"><span class="proc-dots"><i></i><i></i><i></i></span><span>Thinking…</span></span>`;
             tab.streamingEl = body;
           } else {
-            body.innerHTML = renderMarkdown(msg.content || "");
+            body.innerHTML = renderMarkdown(msg.content || "", msg.meta && msg.meta.sources);
             if (tab.isGenerating && idx === tab.messages.length - 1) {
               tab.streamingEl = body;
             }
@@ -6673,17 +7385,25 @@
       let apiThinking = "";
       let evalCount = 0;
       let evalDurationNs = 0;
+      let sources = [];
+      let streamMeta = null;
 
       try {
+        const scThinkCtrl = getThinkControlState(state.modelMeta[model], state.thinkEnabled);
+        const scBody = {
+          model,
+          messages: payloadMessages,
+          mode: "chat",
+          effort: state.effort,
+          web_mode: state.webMode || "auto",
+          use_groq_router: Boolean(el.useGroqRouter && el.useGroqRouter.checked),
+          use_blood_browser: Boolean(el.useBloodBrowser && !el.useBloodBrowser.disabled && el.useBloodBrowser.checked),
+        };
+        if (scThinkCtrl.sendThink !== null) scBody.think = scThinkCtrl.sendThink;
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            model,
-            messages: payloadMessages,
-            mode: "chat",
-            effort: state.effort,
-          }),
+          body: JSON.stringify(scBody),
           signal: tab.abortController.signal,
         });
         if (!res.ok) {
@@ -6698,6 +7418,13 @@
             streamError = String(chunk.error);
             return;
           }
+          if (chunk && chunk.meta && typeof chunk.meta === "object") {
+            streamMeta = chunk.meta;
+          }
+          if (Array.isArray(chunk.sources)) {
+            sources = chunk.sources;
+            assistantMsg.meta = { ...(assistantMsg.meta || {}), sources };
+          }
           const msg = chunk.message || {};
           if (msg.thinking) apiThinking += msg.thinking;
           if (msg.content) rawContent += msg.content;
@@ -6710,7 +7437,7 @@
             assistantMsg.pending = false;
             assistantMsg.content = answer;
             if (state.activeSideChatId === tab.id && tab.streamingEl) {
-              tab.streamingEl.innerHTML = renderMarkdown(answer);
+              tab.streamingEl.innerHTML = renderMarkdown(answer, sources);
               const dist = el.scBody.scrollHeight - el.scBody.scrollTop - el.scBody.clientHeight;
               if (dist < 80) el.scBody.scrollTop = el.scBody.scrollHeight;
             }
@@ -6732,8 +7459,14 @@
         const tokPerSec = evalCount && evalDurationNs ? evalCount / (evalDurationNs / 1e9) : null;
         assistantMsg.pending = false;
         assistantMsg.content = answer.trim() || rawContent.trim() || "(Empty response)";
+        const sm = streamMeta || {};
         assistantMsg.meta = {
           model,
+          effort: sm.effort || state.effort,
+          webMode: sm.web_mode || state.webMode || "auto",
+          searchDecision: sm.search_decision || "—",
+          reasoningEffort: sm.reasoning_effort || "default",
+          sources,
           latencySec,
           evalCount,
           tokPerSec,
@@ -6891,6 +7624,9 @@
       chat.favorite = state.chatFavorite;
       chat.archived = state.chatArchived;
       chat.model = el.modelSelect.value || chat.model;
+      chat.effort = state.effort || chat.effort || "Medium";
+      chat.webMode = state.webMode || "auto";
+      chat.thinkEnabled = Boolean(state.thinkEnabled);
       chat.totalTokens = state.totalTokens;
       chat.updatedAt = Date.now();
 
@@ -6996,6 +7732,18 @@
       state.chatArchived = Boolean(chat.archived);
       const restoredModel = setActiveModel(chat.model || getActiveModel(), { trackSwitchDivider: false });
       state.lastPromptModel = restoredModel;
+      if (chat.effort && ["Low", "Medium", "High", "Extra", "Max"].includes(chat.effort)) {
+        state.effort = chat.effort;
+        updateEffortUI();
+      }
+      if (chat.webMode && ["auto", "on", "off"].includes(chat.webMode)) {
+        state.webMode = chat.webMode;
+        updateWebModeUI();
+      }
+      if (typeof chat.thinkEnabled === "boolean") {
+        state.thinkEnabled = chat.thinkEnabled;
+        updateThinkingCapabilityUI(restoredModel);
+      }
       resetAllSideChats();
 
       el.chatScroll.innerHTML = "";
@@ -7015,11 +7763,14 @@
             ui.thinkContent.classList.remove("is-empty");
             ui.thinkContent.textContent = m.thinking;
             ui.procLabel.textContent = "Thought process";
-            ui.thinkBox.style.display = el.showThinking.checked ? "block" : "none";
+            ui.thinkBox.style.display = state.showThinkingTrace ? "block" : "none";
           } else {
             ui.thinkBox.style.display = "none";
           }
-          ui.answerEl.innerHTML = renderMarkdown(m.content || "");
+          if (m.meta && Array.isArray(m.meta.sources) && m.meta.sources.length) {
+            renderSourcesBox(ui.sourcesBox, m.meta.sources, m.meta.verification || null);
+          }
+          ui.answerEl.innerHTML = renderMarkdown(m.content || "", m.meta && m.meta.sources);
           const meta = m.meta || {
             model: restoredModel,
             latencySec: 0,
@@ -7253,7 +8004,7 @@
             b.innerHTML = `<span class="sc-thinking"><span class="proc-dots"><i></i><i></i><i></i></span><span>Thinking…</span></span>`;
             s.streamingEl = b;
           } else {
-            b.innerHTML = renderMarkdown(m.content || "");
+            b.innerHTML = renderMarkdown(m.content || "", m.sources);
             if (s.isGenerating && idx === s.messages.length - 1) s.streamingEl = b;
           }
           dwEl.stream.appendChild(b);
@@ -7313,18 +8064,25 @@
 
       let rawContent = "";
       let apiThinking = "";
+      let dwSources = [];
 
       try {
+        const dwThinkCtrl = getThinkControlState(state.modelMeta[model], state.thinkEnabled);
+        const dwBody = {
+          model,
+          messages: payloadMessages,
+          mode: "deep-work",
+          effort: state.effort,
+          speed_mode: dwState.speedMode,
+          web_mode: state.webMode || "auto",
+          use_groq_router: Boolean(el.useGroqRouter && el.useGroqRouter.checked),
+          use_blood_browser: Boolean(el.useBloodBrowser && !el.useBloodBrowser.disabled && el.useBloodBrowser.checked),
+        };
+        if (dwThinkCtrl.sendThink !== null) dwBody.think = dwThinkCtrl.sendThink;
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            model,
-            messages: payloadMessages,
-            mode: "deep-work",
-            effort: state.effort,
-            speed_mode: dwState.speedMode,
-          }),
+          body: JSON.stringify(dwBody),
           signal: s.abortController.signal,
         });
         if (!res.ok) {
@@ -7339,6 +8097,10 @@
             streamError = String(chunk.error);
             return;
           }
+          if (Array.isArray(chunk.sources)) {
+            dwSources = chunk.sources;
+            assistantMsg.sources = dwSources;
+          }
           const msg = chunk.message || {};
           if (msg.thinking) apiThinking += msg.thinking;
           if (msg.content) rawContent += msg.content;
@@ -7347,7 +8109,7 @@
             assistantMsg.pending = false;
             assistantMsg.content = answer;
             if (dwState.activeId === s.id && s.streamingEl) {
-              s.streamingEl.innerHTML = renderMarkdown(answer);
+              s.streamingEl.innerHTML = renderMarkdown(answer, dwSources);
               const dist = dwEl.stream.scrollHeight - dwEl.stream.scrollTop - dwEl.stream.clientHeight;
               if (dist < 80) dwEl.stream.scrollTop = dwEl.stream.scrollHeight;
             }

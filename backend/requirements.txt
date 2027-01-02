@@ -1,0 +1,11 @@
+# Core free, local-first RAG & verification backend dependencies
+fastapi>=0.104.1       # Modular HTTP/async API server
+uvicorn>=0.52.1        # ASGI server to run FastAPI locally
+pydantic>=2.0          # Schema validation for all 7 pipeline stages
+httpx>=0.28.0          # Async HTTP client with timeouts and streaming
+ddgs>=9.0.0            # Free DuckDuckGo web & news search (no API key)
+beautifulsoup4>=4.12.0 # Lightweight HTML parsing & metadata extraction
+pytest>=8.0.0          # Automated test runner
+pytest-asyncio>=1.0.0  # Async test support
+python-dotenv>=1.0.0   # Optional .env config loader
+psutil>=6.0.0          # RAM/CPU telemetry for resource-aware evaluation
